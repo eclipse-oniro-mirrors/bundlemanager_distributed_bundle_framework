@@ -124,6 +124,10 @@ bool DbmsDeviceManager::CheckAclData(DistributedBmsAclInfo info)
         .userId = AccountManagerHelper::GetCurrentActiveUserId(),
         .tokenId = OHOS::Security::AccessToken::AccessTokenKit::GetHapTokenID(dmDstCallee.userId, info.pkgName, 0)
     };
+    if (dmSrecaller.tokenId == 0 || dmDstCallee.tokenId == 0) {
+        APP_LOGE("tokenId invaild");
+        return false;
+    }
     return DistributedHardware::DeviceManager::GetInstance().CheckAccessControl(dmSrecaller, dmDstCallee);
 #else
     APP_LOGI("ACCOUNT_ENABLE is false");
